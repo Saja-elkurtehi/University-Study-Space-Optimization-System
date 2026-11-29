@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Study rooms{% endblock %} · USSOS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="{{ url_for('home') }}">Library Study Rooms</a>
+      {% if session.role == 'student' %}<a href="{{ url_for('my_bookings') }}">My bookings</a>{% endif %}
+      {% if session.role == 'staff' %}<a href="{{ url_for('staff') }}">Staff</a>{% endif %}
+      {% if session.user_id %}
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="secondary">Sign out</button>
+      </form>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block main %}
+<h1>My bookings</h1>
+{% for booking in bookings %}
+<article class="panel">
+  <h2>{{ booking.name }}</h2>
+  <p>{{ booking.starts | local_time }} · {{ {'booked': 'Booked', 'checked_in': 'Checked in', 'released': 'Released (no check-in)'}[booking.status] }}</p>
+  {% if booking.status == 'booked' and booking.starts <= now < booking.deadline %}
+  <form method="post" action="{{ url_for('check_in', booking_id=booking.id) }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button>Check in</button>
+  </form>
+  {% endif %}
+</article>
+{% else %}
+<p>No bookings yet.</p>
+{% endfor %}
+<h2>Waitlist inbox</h2>
+{% for message in messages %}
+<p class="notice">{{ message.room_name }} opened for {{ message.starts | local_time }}. <a href="{{ url_for('home') }}">Check availability</a>.</p>
+{% else %}
+<p>No notifications yet.</p>
+{% endfor %}
+{% endblock %}

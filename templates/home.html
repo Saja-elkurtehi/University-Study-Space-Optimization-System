@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Find a study room</h1>
+<p class="muted">One-hour bookings, 9:00–18:00 Eastern time.</p>
+{% if not session.user_id %}
+<section class="panel">
+  <h2>Sign in to book</h2>
+  <form method="post" action="{{ url_for('login') }}" class="controls">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Email <input type="email" name="email" autocomplete="username" required></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+</section>
+{% endif %}
+<form class="controls calendar">
+  <label>Date <input type="date" name="day" value="{{ day }}" min="{{ today }}" max="{{ last_day }}" required></label>
+  <button class="secondary">Show availability</button>
+</form>
+{% if slots and rooms %}
+<div class="table-wrap">
+  <table aria-label="Study room availability">
+    <thead><tr><th scope="col">Starts</th>{% for room in rooms %}<th scope="col">{{ room.name }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for label, start, availability in slots %}
+      <tr>
+        <th scope="row">{{ label }}</th>
+        {% for room in rooms %}
+        {% set booked = availability[room.id] %}
+        <td>
+          <span class="{{ 'muted' if booked else 'available' }}">{{ 'Booked' if booked else 'Available' }}</span>
+          {% if session.role == 'student' %}
+          <form method="post" action="{{ url_for('slot_action', room_id=room.id, starts=start, action='wait' if booked else 'book') }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+            <button class="{{ 'secondary' if booked else '' }}" aria-label="{{ 'Join waitlist for' if booked else 'Book' }} {{ room.name }} at {{ label }}">{{ 'Join waitlist' if booked else 'Book' }}</button>
+          </form>
+          {% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No bookable slots on this date.</p>
+{% endif %}
+{% endblock %}

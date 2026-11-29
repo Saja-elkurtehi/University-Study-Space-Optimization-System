@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block main %}
+<h1>Manage study rooms</h1>
+<form method="post" class="controls">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Room name <input name="name" maxlength="60" required></label>
+  <button>Add room</button>
+</form>
+<ul class="room-list">
+{% for room in rooms %}
+  <li>
+    <span>{{ room.name }} · {{ 'Active' if room.active else 'Inactive' }}</span>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input type="hidden" name="room_id" value="{{ room.id }}">
+      <button class="secondary">{{ 'Deactivate' if room.active else 'Activate' }}</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>
+<h2>Reservations</h2>
+{% if bookings %}
+<div class="table-wrap">
+<table aria-label="Reservations">
+  <thead><tr><th scope="col">Room</th><th scope="col">Student</th><th scope="col">Starts</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for booking in bookings %}
+    <tr><td>{{ booking.room }}</td><td>{{ booking.student }}</td><td>{{ booking.starts | local_time }}</td><td>{{ booking.status | replace('_', ' ') | capitalize }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No reservations yet.</p>
+{% endif %}
+{% endblock %}
