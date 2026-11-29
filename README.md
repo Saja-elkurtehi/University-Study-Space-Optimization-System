@@ -19,3 +19,9 @@ Open http://127.0.0.1:5058. Demo accounts are `alex@example.test`, `sam@example.
 Run the automated tests with `python -m unittest -v`.
 
 USSOS uses one-hour slots in Eastern time. When the room becomes available after a no-show, a student can book the remainder of the slot and check in within 15 minutes of rebooking or by the slot end, whichever comes first.
+
+## Documentation
+
+- [Software Components](docs/COMPONENTS.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Development Methodology](docs/METHODOLOGY.md)
