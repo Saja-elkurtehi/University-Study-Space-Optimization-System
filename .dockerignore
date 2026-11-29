@@ -1,0 +1,11 @@
+.DS_Store
+.git
+.gitignore
+.venv
+.env
+.env.*
+instance
+__pycache__
+docs
+README.md
+*.log

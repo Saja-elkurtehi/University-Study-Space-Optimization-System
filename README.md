@@ -25,3 +25,13 @@ USSOS uses one-hour slots in Eastern time. When the room becomes available after
 - [Software Components](docs/COMPONENTS.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Development Methodology](docs/METHODOLOGY.md)
+
+## Run with Docker
+
+```sh
+docker build -t ussos:1.0 .
+docker run --rm -d --name ussos-demo -p 127.0.0.1:8080:8080 ussos:1.0
+docker exec ussos-demo python -m flask --app app seed
+```
+
+Open http://127.0.0.1:8080 and sign in with a demo account. Stop the container with `docker stop ussos-demo`.
