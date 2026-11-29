@@ -1,0 +1,21 @@
+# University Study Space Optimization System
+
+USSOS is a SEG4105 prototype for one university library. Students book study rooms, check in within 15 minutes, and receive waitlist messages in a demo inbox. Staff can manage rooms and view bookings.
+
+## Run locally
+
+From the project directory, use Python 3.12 or later.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m flask --app app seed
+python -m flask --app app run --port 5058
+```
+
+Open http://127.0.0.1:5058. Demo accounts are `alex@example.test`, `sam@example.test`, and `staff@example.test`. Their password is `demo-study`.
+
+Run the automated tests with `python -m unittest -v`.
+
+USSOS uses one-hour slots in Eastern time. When the room becomes available after a no-show, a student can book the remainder of the slot and check in within 15 minutes of rebooking or by the slot end, whichever comes first.
