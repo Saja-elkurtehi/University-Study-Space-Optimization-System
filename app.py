@@ -9,7 +9,16 @@ from time import time
 from zoneinfo import ZoneInfo
 
 import click
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 from werkzeug.security import check_password_hash, generate_password_hash
 
 ZONE = ZoneInfo("America/Toronto")

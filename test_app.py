@@ -39,6 +39,10 @@ class BookingTests(unittest.TestCase):
         self.assertIn(b"This slot is booked.", self.submit(self.sam, url).data)
         self.assertIn(b"Room booked.", self.submit(self.sam, f"/slots/2/{self.start}/book").data)
 
+    def test_invalid_date_and_missing_csrf_are_rejected(self):
+        self.assertEqual(self.alex.get("/?day=not-a-date").status_code, 400)
+        self.assertEqual(self.alex.post("/logout").status_code, 400)
+
     def test_check_in_window_and_ownership(self):
         self.submit(self.alex, f"/slots/1/{self.start}/book")
         self.assertIn(b"Check-in is unavailable", self.submit(self.alex, "/bookings/1/check-in").data)

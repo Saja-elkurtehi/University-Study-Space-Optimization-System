@@ -25,6 +25,7 @@ USSOS uses one-hour slots in Eastern time. When the room becomes available after
 - [Software Components](docs/COMPONENTS.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Development Methodology](docs/METHODOLOGY.md)
+- [Static and Dynamic Analysis Report](docs/ANALYSIS.md)
 
 ## Run with Docker
 
